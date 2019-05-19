@@ -1,4 +1,4 @@
-#NoSQL
+# NoSQL
 
 ## Коллекции
 Данные хранятся с использованием MongoDB в двух коллекция:
@@ -35,17 +35,27 @@
 * region: String,
 * img: String,
 
-## Размер док-та
+## Объём док-та
+
+V(doc) = summ(V(field))
+
+Fields:
 _id - 12b;
 22 поля - 1 символ - 44b;
 name ~ 15 символов - 30b;
 description ~ 30 символов - 60b;
 region ~ 3 значения в среднем - 6 символов - 12b;
 img ~ 8000+ символов - 16000b;
-Объём одного док-та в среднем ~ 16158b ~ 15.8Kb;
+V(doc) = summ(V(field)) ~ 16158b ~ 15.8Kb;
 
-## Размер коллекциий
-Исходя из [разных](https://en.wikipedia.org/wiki/Mushroom) [источников](http://www.ikonet.com/en/visualdictionary/static/us/edible_mushrooms) фунгусов насчитывается ~ 50к, значит примерный размер коллекций - 788574Kb ~ 770Mb
+## Размер коллекций
+
+V(collection) = V(doc) * N, where 
+N - size of a single doc
+
+Исходя из [разных](https://en.wikipedia.org/wiki/Mushroom) [источников](http://www.ikonet.com/en/visualdictionary/static/us/edible_mushrooms) фунгусов насчитывается ~ 50'000
+
+V(collection) ~ V(doc) * 50000 ~ 790'000Kb ~ 771.48Mb
 
 ## Запросы
 N - количество документов в коллекции
@@ -71,6 +81,8 @@ Suggestions.deleteOne({"_id": data._id}, ...)
 На данный момент - не оптимизировано, поэтому O(N)
 
 # SQL аналог
+
+![Schema](https://i.imgur.com/alaydM3.png)
 
 ## Схема
 Для хранения потребовалось бы 4 таблицы в четвёртой нормальной форме:
